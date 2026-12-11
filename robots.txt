@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nstelluto.github.io/toca-pixel/sitemap.xml
