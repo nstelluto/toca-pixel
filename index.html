@@ -178,6 +178,7 @@ nav .brand{font:700 22px "Pixelify Sans",monospace;color:var(--gold);text-decora
 .card:hover .ph img{transform:scale(1.07)}
 .card .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.35),transparent 60%);opacity:0;transition:opacity .2s;pointer-events:none}
 .card:hover .ph::after{opacity:1}
+.tag.new{background:var(--lime);color:var(--navy)}
 .tag{position:absolute;left:10px;top:10px;background:var(--pink);color:#fff;font-size:13px;font-weight:700;padding:2px 8px;border:2px solid var(--navy);z-index:1}
 .xpb{position:absolute;right:10px;top:10px;z-index:1;font:700 14px "Pixelify Sans",monospace;padding:3px 8px;background:var(--navy);color:var(--gold);border:2px solid var(--gold)}
 .card.got .xpb{background:var(--gold);color:var(--navy);border-color:var(--navy)}
@@ -319,7 +320,7 @@ dialog::backdrop{background:rgba(18,12,40,.75)}
  <div class="nright">
  <a class="navapp" href="https://nstelluto.github.io/atelie-beads/" target="_blank" rel="noopener">Molde grátis <span aria-hidden="true">↗</span></a>
  <div class="hud" title="Peças descobertas">
-  <span class="lv" id="lv" aria-live="polite">0/16 peças</span>
+  <span class="lv" id="lv" aria-live="polite">0 peças</span>
  </div>
  <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menu"><i></i><i></i><i></i></button>
  </div>
@@ -362,9 +363,9 @@ dialog::backdrop{background:rgba(18,12,40,.75)}
 
 <section class="strip band" style="padding-block:30px">
  <div class="wrap">
-  <div><b class="cnt" data-n="16">0</b><span>peças na vitrine</span></div>
+  <div><b class="cnt" data-n="23">0</b><span>peças na vitrine</span></div>
   <div><b>R$ <span class="cnt" data-n="12">0</span></b><span>chaveiros e ímãs a partir de</span></div>
-  <div><b class="cnt" data-n="4">0</b><span>categorias para explorar</span></div>
+  <div><b class="cnt" data-n="5">0</b><span>categorias para explorar</span></div>
   <div><b>PIX</b><span>pagamento rápido e sem complicação</span></div>
  </div>
 </section>
@@ -508,11 +509,19 @@ const cats=[
   {n:'Tamagotchi',p:12,w:5.5,h:7.5,img:['tamagotchi']},
   {n:'Chaveiro SPFC',p:12,img:['spfc']},
   {n:'Chaveiro Fullmetal Alchemist',p:12,img:['fma']},
-  {n:'Alex Kidd',w:7.5,h:7.8,img:['alexkidd'],ex:1}]},
+  {n:'Alex Kidd',w:7.5,h:7.8,img:['alexkidd'],ex:1},
+  {n:'Chaveiro Flor Azul',img:['flor','flor-2'],nw:1,d:'Flor em tons de azul com folhinhas verdes. Delicada, colorida e perfeita para dar de presente.'},
+  {n:'Chaveiro Monster',img:['monster','monster-2'],nw:1,d:'A latinha mais famosa dos energéticos virou chaveiro em pixel art, com o M verde brilhante.'},
+  {n:'Chaveiro Panda',img:['panda','panda-2'],nw:1,d:'Pandinha fofo deitado na grama, com bochechas rosadas. Um dos queridinhos da Toca.'},
+  {n:'Chaveiro BoJack',img:['bojack'],nw:1,d:'O BoJack Horseman com a sua garrafa inseparável, em pixel art para levar no chaveiro.'}]},
  {id:'imas',name:'Ímãs e enfeites',desc:'Peças planas para a geladeira, o quadro de avisos ou para decorar onde quiser.',items:[
   {n:'Pew Pew Fofo',p:12,w:9,h:6,img:['pewpew']},
   {n:'Killjoy · Valorant',p:30,w:6,h:10,img:['killjoy']},
-  {n:'Pikachu Split-Face',p:35,w:10,h:10,img:['pikachu']}]}
+  {n:'Pikachu Split-Face',p:35,w:10,h:10,img:['pikachu']},
+  {n:'Kyubey',img:['kyubey','kyubey-2'],nw:1,d:'O gatinho branco de olhos vermelhos, montado bead por bead com detalhes em rosa e laranja.'}]},
+ {id:'pets',name:'Seu pet em pixel',desc:'Mande a foto do seu cachorro ou gato e ele vira uma peça em hama beads.',items:[
+  {n:'Pet em pixel: cachorro',img:['pet-cao','pet-cao-2'],nw:1,d:'Retrato do pet feito a partir de uma foto: a peça em hama beads ao lado do modelo original.'},
+  {n:'Pets em pixel: a turma',img:['pet-trio','pet-trio-2'],nw:1,d:'Cachorro, gato na caixinha e companhia: cada pet ganha a sua versão em pixel art, com as cores e o jeitinho dele.'}]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>String(v).replace('.',',');
@@ -584,7 +593,7 @@ function renderCats(){
   <div class="head"><h2>${esc(c.name)}</h2><p>${esc(c.desc)}</p></div>
   <div class="grid">${c.items.map(it=>{const i=all.indexOf(it),got=S.seen.includes(it.key);return `
    <button class="card${got?' got':''}" data-i="${i}" aria-label="Ver ${esc(it.n)}">
-    <div class="ph"><img loading="lazy" src="img/${it.img[0]}.jpg" alt="${esc(it.n)} em hama beads">${it.ex?'<span class="tag">Exclusiva</span>':''}<span class="xpb">${got?'Coletada':'Nova'}</span></div>
+    <div class="ph"><img loading="lazy" src="img/${it.img[0]}.jpg" alt="${esc(it.n)} em hama beads">${it.ex?'<span class="tag">Exclusiva</span>':it.nw?'<span class="tag new">Lançamento</span>':''}<span class="xpb">${got?'Coletada':'Nova'}</span></div>
     <div class="tx"><h3>${esc(it.n)}</h3>${it.w?`<span class="sz">${num(it.w)} × ${num(it.h)} cm</span>`:''}
     <span class="pr ${it.p?'':'enc'}">${it.p?brl(it.p):'Sob encomenda'}</span></div>
    </button>`}).join('')}</div>
@@ -629,7 +638,7 @@ hud();
 const dlg=$('dlg'),gal=$('gal'),gnav=$('gnav');
 function open(i){const it=all[i];
  $('dt').textContent=it.n;
- $('dd').textContent=it.ex?'Peça exclusiva sob encomenda. Quer uma parecida? Chama na DM!':'Feito à mão, pixel por pixel.';
+ $('dd').textContent=it.d?it.d:it.ex?'Peça exclusiva sob encomenda. Quer uma parecida? Chama na DM!':'Feito à mão, pixel por pixel.';
  $('dm').innerHTML=(it.w?`<dt>Largura</dt><dd>${num(it.w)} cm</dd><dt>Altura</dt><dd>${num(it.h)} cm</dd>`:'')+'<dt>Material</dt><dd>Hama beads</dd>';
  const dp=$('dp');dp.className='big'+(it.p?'':' enc');dp.textContent=it.p?brl(it.p):'Sob encomenda';
  $('dbtn').textContent=it.ex?'Encomendar uma assim':'Quero essa peça';
