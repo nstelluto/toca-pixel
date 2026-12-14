@@ -68,6 +68,7 @@ h1,h2,h3{font-family:"Pixelify Sans","Space Mono",monospace;line-height:1.05;mar
 nav{position:sticky;top:0;z-index:20;background:var(--pur);color:#fff;border-bottom:4px solid var(--navy)}
 nav .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;padding:8px max(5vw,16px);max-width:none}
 .nright{display:flex;align-items:center;gap:12px;justify-self:end}
+nav .brand img{height:60px;width:auto;display:block;filter:drop-shadow(3px 3px 0 var(--navy))}
 nav .brand{font:700 22px "Pixelify Sans",monospace;color:var(--gold);text-decoration:none;flex:none;display:flex;align-items:center;gap:10px}
 .beadi{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,var(--pur) 30%,var(--gold) 32% 66%,#c99a2e 68%);flex:none}
 .links{display:flex;gap:2px;justify-content:center}
@@ -113,7 +114,7 @@ nav .brand{font:700 22px "Pixelify Sans",monospace;color:var(--gold);text-decora
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:clamp(24px,4vw,56px);row-gap:32px;align-items:center}
 
 .hero img.logo{width:min(100%,300px);filter:drop-shadow(8px 8px 0 #0a1a29)}
-.hero h1{font-size:clamp(34px,4.4vw,52px);color:#fff;margin:20px 0 12px}
+.hero h1{font-size:clamp(38px,5vw,60px);color:#fff;margin:0 0 16px}
 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
 .w>span{display:inline-block;transform:translateY(110%)}
 .go .w>span{transform:none;transition:transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--d)*90ms + 150ms)}
@@ -292,7 +293,7 @@ dialog::backdrop{background:rgba(18,12,40,.75)}
 }
 @media(min-width:901px){.mnav{display:none!important}}
 @media(max-width:400px){.sbtn{flex:1 1 100%}}
-@media(max-width:480px){.tool ul{grid-template-columns:minmax(0,1fr)}.navapp{font-size:13px;padding:7px 10px}.grid{gap:20px}.care .wrap{grid-template-columns:minmax(0,1fr)}.lv{display:none}nav .brand span{display:none}}
+@media(max-width:480px){.tool ul{grid-template-columns:minmax(0,1fr)}.navapp{font-size:13px;padding:7px 10px}.grid{gap:20px}.care .wrap{grid-template-columns:minmax(0,1fr)}.lv{display:none}nav .brand img{height:44px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.w>span{transform:none}.bead{display:none}}
 </style>
 </head>
@@ -308,7 +309,7 @@ dialog::backdrop{background:rgba(18,12,40,.75)}
 <div id="cur"><span>VER</span></div>
 
 <nav><div class="wrap">
- <a class="brand" href="#inicio"><i class="beadi"></i><span>Toca Pixel</span></a>
+ <a class="brand" href="#inicio" aria-label="Toca Pixel, voltar ao início"><img src="img/logo.png" alt="Toca Pixel" width="700" height="479"></a>
  <div class="links" id="links"></div>
  <div class="nright">
  <a class="navapp" href="https://nstelluto.github.io/atelie-beads/" target="_blank" rel="noopener">Molde grátis <span aria-hidden="true">↗</span></a>
@@ -327,7 +328,6 @@ dialog::backdrop{background:rgba(18,12,40,.75)}
  <div id="beads" aria-hidden="true"></div>
  <div class="wrap">
   <div>
-   <img class="logo" src="img/logo.png" alt="Logo Toca Pixel, Hamabeads especialistas">
    <h1 id="h1">Feito à mão, pixel por pixel.</h1>
    <p>Arte personalizada em hama beads: totens, quadros, chaveiros e ímãs dos personagens que você ama. Explore a vitrine e descubra todas as peças da coleção.</p>
    <div class="btns">
