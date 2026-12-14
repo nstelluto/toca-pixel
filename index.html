@@ -77,8 +77,6 @@ nav .brand{font:700 22px "Pixelify Sans",monospace;color:var(--gold);text-decora
 .navapp+.hud{margin-left:0}
 .hud{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
 .lv{font:700 15px "Pixelify Sans",monospace;color:var(--gold);white-space:nowrap}
-.xp{width:clamp(70px,10vw,130px);height:16px;border:3px solid #fff;background:var(--navy);position:relative}
-.xp i{position:absolute;inset:0;width:var(--w,0%);background:repeating-linear-gradient(90deg,var(--lime) 0 8px,#3fb83a 8px 10px);transition:width .5s steps(8)}
 .ico{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border:2px solid #fff;font:700 13px "Pixelify Sans",monospace}
 .ico:focus-visible{outline:3px solid var(--cyan)}
 .ico[aria-pressed=false]{opacity:.55}
@@ -224,8 +222,6 @@ footer small{display:block;width:100%;font-size:13px;color:#8ea3b8}
 .toast span{font-size:14px}
 .toast .tr{flex:none;width:34px;height:34px;background:var(--gold);clip-path:polygon(50% 0,62% 35%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 35%)}
 .toast.bye{animation:tout .3s steps(3) forwards}
-.lvup{position:fixed;inset:0;z-index:45;display:grid;place-items:center;pointer-events:none}
-.lvup b{font:700 clamp(48px,10vw,120px) "Pixelify Sans",monospace;color:var(--gold);text-shadow:6px 6px 0 var(--pink),12px 12px 0 var(--navy);animation:lv 1.6s steps(8) forwards}
 .conf{position:fixed;z-index:44;width:12px;height:12px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,transparent 30%,var(--c) 32%)}
 
 /* modal */
@@ -285,9 +281,8 @@ dialog::backdrop{background:rgba(18,12,40,.75)}
  <a class="brand" href="#inicio"><i class="beadi"></i><span>Toca Pixel</span></a>
  <div class="links" id="links"></div>
  <a class="navapp" href="https://nstelluto.github.io/atelie-beads/" target="_blank" rel="noopener">Molde grátis <span aria-hidden="true">↗</span></a>
- <div class="hud" title="Descubra peças para ganhar XP">
-  <span class="lv" id="lv">Nível 1</span>
-  <div class="xp" role="progressbar" aria-label="Experiência" id="xpbar"><i id="xpfill"></i></div>
+ <div class="hud" title="Peças descobertas">
+  <span class="lv" id="lv" aria-live="polite">0/16 peças</span>
   <button class="ico" id="snd" aria-pressed="false" aria-label="Som">SOM</button>
  </div>
 </div><div id="prog"></div></nav>
@@ -298,12 +293,12 @@ dialog::backdrop{background:rgba(18,12,40,.75)}
   <div>
    <img class="logo" src="img/logo.png" alt="Logo Toca Pixel, Hamabeads especialistas">
    <h1 id="h1">Feito à mão, pixel por pixel.</h1>
-   <p>Arte personalizada em hama beads: totens, quadros, chaveiros e ímãs dos personagens que você ama. Explore a vitrine, descubra as peças e suba de nível.</p>
+   <p>Arte personalizada em hama beads: totens, quadros, chaveiros e ímãs dos personagens que você ama. Explore a vitrine e descubra todas as peças da coleção.</p>
    <div class="btns">
     <a class="btn" href="#vitrine">Jogar: ver a vitrine</a>
     <a class="btn alt" href="#encomendas">Fazer encomenda</a>
    </div>
-   <span class="press">Cada peça descoberta vale +10 XP</span>
+   <span class="press">Cada peça descoberta vira um coração na sua coleção</span>
   </div>
   <div class="mosaic" aria-hidden="true">
    <img class="m1" src="img/goku.jpg" alt="">
@@ -341,7 +336,7 @@ dialog::backdrop{background:rgba(18,12,40,.75)}
  <div class="wrap">
   <div>
    <h2>Ateliê: monte seu pixel</h2>
-   <p>Escolha uma cor e clique nos pinos para colocar as miçangas, igualzinho ao tabuleiro de hama beads. Copie o modelo para ganhar +50 XP, ou crie livremente.</p>
+   <p>Escolha uma cor e clique nos pinos para colocar as miçangas, igualzinho ao tabuleiro de hama beads. Copie o modelo para completar o desafio, ou crie livremente.</p>
    <div class="goal"><canvas id="goal" width="12" height="12" aria-label="Modelo a copiar"></canvas>
     <div><b class="px" style="font-size:20px">Desafio: <span id="gname">Coração</span></b><br><span style="color:var(--soft);font-size:14px" id="gprog">0 de 0 miçangas certas</span></div></div>
    <div class="tools" id="pal" role="group" aria-label="Cores"></div>
@@ -531,7 +526,7 @@ function renderCats(){
   <div class="head"><h2>${esc(c.name)}</h2><p>${esc(c.desc)}</p></div>
   <div class="grid">${c.items.map(it=>{const i=all.indexOf(it),got=S.seen.includes(it.key);return `
    <button class="card${got?' got':''}" data-i="${i}" aria-label="Ver ${esc(it.n)}">
-    <div class="ph"><img loading="lazy" src="img/${it.img[0]}.jpg" alt="${esc(it.n)} em hama beads">${it.ex?'<span class="tag">Exclusiva</span>':''}<span class="xpb">${got?'Coletada':'+10 XP'}</span></div>
+    <div class="ph"><img loading="lazy" src="img/${it.img[0]}.jpg" alt="${esc(it.n)} em hama beads">${it.ex?'<span class="tag">Exclusiva</span>':''}<span class="xpb">${got?'Coletada':'Nova'}</span></div>
     <div class="tx"><h3>${esc(it.n)}</h3>${it.w?`<span class="sz">${num(it.w)} × ${num(it.h)} cm</span>`:''}
     <span class="pr ${it.p?'':'enc'}">${it.p?brl(it.p):'Sob encomenda'}</span></div>
    </button>`}).join('')}</div>
@@ -557,10 +552,8 @@ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;
 $('cats').addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty('--rx');c.style.removeProperty('--ry')}});
 (function loop(){cx+=(tx-cx)*.25;cy+=(ty-cy)*.25;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)})();
 
-/* xp / level / hearts / achievements */
-const LV=60;
-function hud(){const lv=Math.floor(S.xp/LV)+1;$('lv').textContent='Nível '+lv;$('xpfill').style.setProperty('--w',(S.xp%LV)/LV*100+'%');
- $('xpbar').setAttribute('aria-valuenow',S.xp);$('xpbar').setAttribute('aria-valuetext',S.xp+' XP, nível '+lv);
+/* collection / hearts / achievements */
+function hud(){$('lv').textContent=S.seen.length+'/'+all.length+' peças';
  $('hearts').innerHTML=all.map(it=>`<i class="${S.seen.includes(it.key)?'on':''}"></i>`).join('');
  const n=S.seen.length;$('qtext').textContent=n===all.length?'Coleção completa! Você é mestre da Toca.':`${n} de ${all.length} peças descobertas. Abra cada peça para coletar o seu coração.`}
 function toast(t,s){const d=document.createElement('div');d.className='toast';d.innerHTML=`<i class="tr"></i><div><b>${esc(t)}</b><span>${esc(s)}</span></div>`;$('toasts').append(d);
@@ -568,8 +561,6 @@ function toast(t,s){const d=document.createElement('div');d.className='toast';d.
 function confetti(){if(RM)return;const cs=['#ffd166','#ef476f','#4cc9f0','#5fd35a','#9d4edd'];for(let i=0;i<40;i++){const b=document.createElement('i');b.className='conf';b.style.setProperty('--c',cs[i%5]);
  b.style.left=innerWidth/2+'px';b.style.top=innerHeight/2+'px';document.body.append(b);const a=Math.random()*Math.PI*2,v=150+Math.random()*300;
  b.animate([{transform:'translate(0,0)'},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v+200}px)`,opacity:0}],{duration:1100+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>b.remove()}}
-function addXP(n){const before=Math.floor(S.xp/LV);S.xp+=n;const after=Math.floor(S.xp/LV);save();hud();
- if(after>before){jingle();const l=document.createElement('div');l.className='lvup';l.innerHTML=`<b>Nível ${after+1}!</b>`;document.body.append(l);setTimeout(()=>l.remove(),1700);confetti()}}
 function ach(id,t,s){if(S.ach.includes(id))return;S.ach.push(id);save();setTimeout(()=>{toast('Conquista: '+t,s);jingle()},400)}
 function checkAch(){const n=S.seen.length;if(n>=1)ach('first','Primeiro pixel','Você descobriu sua primeira peça.');
  cats.forEach(c=>{if(c.items.every(it=>S.seen.includes(it.key)))ach('cat-'+c.id,'Fã de '+c.name.toLowerCase(),'Todas as peças de '+c.name+' descobertas.')});
@@ -586,9 +577,9 @@ function open(i){const it=all[i];beep(740,.07);
  $('dbtn').textContent=it.ex?'Encomendar uma assim':'Quero essa peça';
  gal.innerHTML=it.img.map(s=>`<img src="img/${s}.jpg" alt="${esc(it.n)}">`).join('');
  gnav.style.display=it.img.length>1?'flex':'none';
- const fresh=!S.seen.includes(it.key);$('dxp').textContent=fresh?'+10 XP · peça descoberta!':'Já está na sua coleção';
+ const fresh=!S.seen.includes(it.key);$('dxp').textContent=fresh?'Peça descoberta!':'Já está na sua coleção';
  dlg.showModal();dlg.append($('toasts'));gal.scrollLeft=0;
- if(fresh){S.seen.push(it.key);addXP(10);const c=document.querySelector(`.card[data-i="${i}"]`);if(c){c.classList.add('got');c.querySelector('.xpb').textContent='Coletada'}checkAch()}}
+ if(fresh){S.seen.push(it.key);save();hud();const c=document.querySelector(`.card[data-i="${i}"]`);if(c){c.classList.add('got');c.querySelector('.xpb').textContent='Coletada'}checkAch()}}
 const step=d=>{beep(600,.04);gal.scrollBy({left:d*gal.clientWidth,behavior:'smooth'})};
 $('cats').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(+c.dataset.i)});
 $('close').addEventListener('click',()=>dlg.close());
@@ -616,7 +607,7 @@ function drawGoal(){const g=$('goal').getContext('2d'),t=target();g.fillStyle='#
 function paint(){const t=target();let ok=0,need=0;pegs.forEach((p,i)=>{const v=grid[i];p.classList.toggle('f',v>=0);p.classList.toggle('hint',hint&&v<0&&t[i]>=0);
  p.style.setProperty('--c',v>=0?PAL[v]:(t[i]>=0?PAL[t[i]]:'transparent'));if(t[i]>=0){need++;if(v===t[i])ok++}});
  const wrong=grid.some((v,i)=>v>=0&&v!==t[i]);$('gprog').textContent=`${ok} de ${need} miçangas certas`;
- if(ok===need&&!wrong&&!won){won=true;S.games++;save();$('gmsg').textContent='Perfeito! Peça montada. +50 XP';addXP(50);jingle();confetti();ach('artesao','Artesã da Toca','Você montou seu primeiro pixel art.')}}
+ if(ok===need&&!wrong&&!won){won=true;S.games++;save();$('gmsg').textContent='Perfeito! Peça montada.';jingle();confetti();ach('artesao','Artesã da Toca','Você montou seu primeiro pixel art.')}}
 let down=false,erase=false;
 const place=p=>{const k=+p.dataset.k;const v=erase?-1:col;if(grid[k]===v)return;grid[k]=v;beep(300+col*80,.03);paint()};
 $('board').addEventListener('pointerdown',e=>{const p=e.target.closest('.peg');if(!p)return;e.preventDefault();down=true;erase=grid[+p.dataset.k]===col;place(p)});
