@@ -77,9 +77,6 @@ nav .brand{font:700 22px "Pixelify Sans",monospace;color:var(--gold);text-decora
 .navapp+.hud{margin-left:0}
 .hud{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
 .lv{font:700 15px "Pixelify Sans",monospace;color:var(--gold);white-space:nowrap}
-.ico{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border:2px solid #fff;font:700 13px "Pixelify Sans",monospace}
-.ico:focus-visible{outline:3px solid var(--cyan)}
-.ico[aria-pressed=false]{opacity:.55}
 #prog{position:absolute;left:0;bottom:-4px;height:4px;background:var(--gold);width:0}
 
 /* hero */
@@ -283,7 +280,6 @@ dialog::backdrop{background:rgba(18,12,40,.75)}
  <a class="navapp" href="https://nstelluto.github.io/atelie-beads/" target="_blank" rel="noopener">Molde grátis <span aria-hidden="true">↗</span></a>
  <div class="hud" title="Peças descobertas">
   <span class="lv" id="lv" aria-live="polite">0/16 peças</span>
-  <button class="ico" id="snd" aria-pressed="false" aria-label="Som">SOM</button>
  </div>
 </div><div id="prog"></div></nav>
 
@@ -476,11 +472,6 @@ let S={seen:[],xp:0,ach:[],games:0};
 try{const s=JSON.parse(localStorage.getItem('tocapixel')||'null');if(s)S={...S,...s}}catch(e){}
 const save=()=>{try{localStorage.setItem('tocapixel',JSON.stringify(S))}catch(e){}};
 
-/* sound */
-let snd=false,ac=null;
-function beep(f=660,d=.08,type='square',when=0){if(!snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+when;o.start(t);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.stop(t+d+.02)}catch(e){}}
-const jingle=()=>[523,659,784,1047].forEach((f,i)=>beep(f,.12,'square',i*.09));
-$('snd').addEventListener('click',()=>{snd=!snd;$('snd').setAttribute('aria-pressed',snd);if(snd)beep(880,.1)});
 
 /* loader with real image progress */
 {
@@ -535,7 +526,7 @@ function renderCats(){
 renderCats();
 const fl=[{id:'all',name:'Todas',n:all.length},...cats.map(c=>({id:c.id,name:c.name,n:c.items.length}))];
 $('filters').innerHTML=fl.map((f,i)=>`<button class="chip" data-f="${f.id}" aria-pressed="${i==0}">${esc(f.name)}<small>${f.n}</small></button>`).join('');
-$('filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;beep(520,.06);
+$('filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
  document.querySelectorAll('.cat').forEach(s=>s.classList.toggle('hide',b.dataset.f!=='all'&&s.dataset.cat!==b.dataset.f));
  animateCards()});
@@ -561,7 +552,7 @@ function toast(t,s){const d=document.createElement('div');d.className='toast';d.
 function confetti(){if(RM)return;const cs=['#ffd166','#ef476f','#4cc9f0','#5fd35a','#9d4edd'];for(let i=0;i<40;i++){const b=document.createElement('i');b.className='conf';b.style.setProperty('--c',cs[i%5]);
  b.style.left=innerWidth/2+'px';b.style.top=innerHeight/2+'px';document.body.append(b);const a=Math.random()*Math.PI*2,v=150+Math.random()*300;
  b.animate([{transform:'translate(0,0)'},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v+200}px)`,opacity:0}],{duration:1100+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>b.remove()}}
-function ach(id,t,s){if(S.ach.includes(id))return;S.ach.push(id);save();setTimeout(()=>{toast('Conquista: '+t,s);jingle()},400)}
+function ach(id,t,s){if(S.ach.includes(id))return;S.ach.push(id);save();setTimeout(()=>{toast('Conquista: '+t,s)},400)}
 function checkAch(){const n=S.seen.length;if(n>=1)ach('first','Primeiro pixel','Você descobriu sua primeira peça.');
  cats.forEach(c=>{if(c.items.every(it=>S.seen.includes(it.key)))ach('cat-'+c.id,'Fã de '+c.name.toLowerCase(),'Todas as peças de '+c.name+' descobertas.')});
  if(n===all.length){ach('all','Mestre da Toca','Você descobriu a coleção inteira!');confetti()}}
@@ -569,7 +560,7 @@ hud();
 
 /* modal */
 const dlg=$('dlg'),gal=$('gal'),gnav=$('gnav');
-function open(i){const it=all[i];beep(740,.07);
+function open(i){const it=all[i];
  $('dt').textContent=it.n;
  $('dd').textContent=it.ex?'Peça exclusiva sob encomenda. Quer uma parecida? Chama na DM!':'Feito à mão, pixel por pixel.';
  $('dm').innerHTML=(it.w?`<dt>Largura</dt><dd>${num(it.w)} cm</dd><dt>Altura</dt><dd>${num(it.h)} cm</dd>`:'')+'<dt>Material</dt><dd>Hama beads</dd>';
@@ -580,7 +571,7 @@ function open(i){const it=all[i];beep(740,.07);
  const fresh=!S.seen.includes(it.key);$('dxp').textContent=fresh?'Peça descoberta!':'Já está na sua coleção';
  dlg.showModal();dlg.append($('toasts'));gal.scrollLeft=0;
  if(fresh){S.seen.push(it.key);save();hud();const c=document.querySelector(`.card[data-i="${i}"]`);if(c){c.classList.add('got');c.querySelector('.xpb').textContent='Coletada'}checkAch()}}
-const step=d=>{beep(600,.04);gal.scrollBy({left:d*gal.clientWidth,behavior:'smooth'})};
+const step=d=>{gal.scrollBy({left:d*gal.clientWidth,behavior:'smooth'})};
 $('cats').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(+c.dataset.i)});
 $('close').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('close',()=>document.body.append($('toasts')));
@@ -599,7 +590,7 @@ const PUZ=[
 ];
 let col=0,pz=S.games%PUZ.length,grid=Array(144).fill(-1),hint=false,won=false;
 $('pal').innerHTML=PAL.map((c,i)=>`<button class="sw" style="--c:${c}" data-c="${i}" aria-pressed="${i===0}" aria-label="Cor ${i+1}"></button>`).join('');
-$('pal').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;col=+b.dataset.c;beep(440+col*60,.05);document.querySelectorAll('.sw').forEach(s=>s.setAttribute('aria-pressed',s===b))});
+$('pal').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;col=+b.dataset.c;document.querySelectorAll('.sw').forEach(s=>s.setAttribute('aria-pressed',s===b))});
 $('board').innerHTML=Array.from({length:144},(_,i)=>`<button class="peg" data-k="${i}" aria-label="Pino ${i%12+1}, ${Math.floor(i/12)+1}"></button>`).join('');
 const pegs=[...$('board').children];
 const target=()=>PUZ[pz].m.join('').split('').map(ch=>ch==='.'?-1:+ch);
@@ -607,16 +598,16 @@ function drawGoal(){const g=$('goal').getContext('2d'),t=target();g.fillStyle='#
 function paint(){const t=target();let ok=0,need=0;pegs.forEach((p,i)=>{const v=grid[i];p.classList.toggle('f',v>=0);p.classList.toggle('hint',hint&&v<0&&t[i]>=0);
  p.style.setProperty('--c',v>=0?PAL[v]:(t[i]>=0?PAL[t[i]]:'transparent'));if(t[i]>=0){need++;if(v===t[i])ok++}});
  const wrong=grid.some((v,i)=>v>=0&&v!==t[i]);$('gprog').textContent=`${ok} de ${need} miçangas certas`;
- if(ok===need&&!wrong&&!won){won=true;S.games++;save();$('gmsg').textContent='Perfeito! Peça montada.';jingle();confetti();ach('artesao','Artesã da Toca','Você montou seu primeiro pixel art.')}}
+ if(ok===need&&!wrong&&!won){won=true;S.games++;save();$('gmsg').textContent='Perfeito! Peça montada.';confetti();ach('artesao','Artesã da Toca','Você montou seu primeiro pixel art.')}}
 let down=false,erase=false;
-const place=p=>{const k=+p.dataset.k;const v=erase?-1:col;if(grid[k]===v)return;grid[k]=v;beep(300+col*80,.03);paint()};
+const place=p=>{const k=+p.dataset.k;const v=erase?-1:col;if(grid[k]===v)return;grid[k]=v;paint()};
 $('board').addEventListener('pointerdown',e=>{const p=e.target.closest('.peg');if(!p)return;e.preventDefault();down=true;erase=grid[+p.dataset.k]===col;place(p)});
 $('board').addEventListener('pointermove',e=>{if(!down)return;const el=document.elementFromPoint(e.clientX,e.clientY);const p=el&&el.closest&&el.closest('.peg');if(p)place(p)});
 addEventListener('pointerup',()=>down=false);
 $('board').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const p=e.target.closest('.peg');if(p){e.preventDefault();erase=grid[+p.dataset.k]===col;place(p)}}});
 $('ghint').addEventListener('click',()=>{hint=!hint;$('ghint').textContent=hint?'Esconder o modelo':'Mostrar o modelo';paint()});
-$('gclear').addEventListener('click',()=>{grid.fill(-1);won=false;$('gmsg').textContent='';beep(200,.1);paint()});
-$('gnext').addEventListener('click',()=>{pz=(pz+1)%PUZ.length;grid.fill(-1);won=false;$('gmsg').textContent='';drawGoal();paint();beep(660,.08)});
+$('gclear').addEventListener('click',()=>{grid.fill(-1);won=false;$('gmsg').textContent='';paint()});
+$('gnext').addEventListener('click',()=>{pz=(pz+1)%PUZ.length;grid.fill(-1);won=false;$('gmsg').textContent='';drawGoal();paint()});
 drawGoal();paint();
 }
 </script>
