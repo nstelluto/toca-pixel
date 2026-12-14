@@ -72,6 +72,9 @@ nav .brand{font:700 22px "Pixelify Sans",monospace;color:var(--gold);text-decora
 .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .links a{flex:none;text-decoration:none;font-size:14px;padding:10px;border:2px solid transparent}
 .links a:hover,.links a:focus-visible{border-color:var(--gold);outline:none}
+.navapp{flex:none;margin-left:auto;font:700 14px "Space Mono",monospace;text-decoration:none;background:var(--gold);color:var(--navy);padding:8px 12px;border:3px solid var(--navy);box-shadow:3px 3px 0 var(--pink)}
+.navapp:hover,.navapp:focus-visible{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--pink);outline:none}
+.navapp+.hud{margin-left:0}
 .hud{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
 .lv{font:700 15px "Pixelify Sans",monospace;color:var(--gold);white-space:nowrap}
 .xp{width:clamp(70px,10vw,130px);height:16px;border:3px solid #fff;background:var(--navy);position:relative}
@@ -172,6 +175,18 @@ nav .brand{font:700 22px "Pixelify Sans",monospace;color:var(--gold);text-decora
 #gmsg{font:700 18px "Pixelify Sans",monospace;color:var(--pink);min-height:1.4em}
 
 /* encomenda */
+.tool{background:var(--navy);color:#fff;border-block:4px solid var(--gold)}
+.tool .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.tool .tag{display:inline-block;font:700 13px "Space Mono",monospace;background:var(--gold);color:var(--navy);padding:4px 10px;border:2px solid var(--navy);box-shadow:3px 3px 0 var(--pink);margin-bottom:14px}
+.tool h2{font-size:clamp(32px,4.6vw,52px);color:var(--gold);margin-bottom:14px}
+.tool p{color:#d9e4ee;max-width:56ch}
+.tool ul{list-style:none;padding:0;margin:22px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tool li{border:3px solid var(--cyan);padding:12px 14px;background:rgba(255,255,255,.05);font-size:15px}
+.tool li b{display:block;font:700 18px "Pixelify Sans",monospace;color:var(--gold)}
+.tool .free{font:700 14px "Space Mono",monospace;color:var(--lime)}
+.appmold{justify-self:center;background:#fff;padding:18px;border:4px solid var(--pur);box-shadow:10px 10px 0 var(--pink);display:grid;grid-template-columns:repeat(11,clamp(16px,3.4vw,30px));gap:3px;transform:rotate(-2deg)}
+.appmold i{aspect-ratio:1;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 clamp(4px,1vw,9px) var(--c,transparent)}
+.appmold i:not([style]){box-shadow:none}
 .enc-band{background:var(--pur);color:#fff;position:relative;overflow:hidden}
 .enc-band .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .enc-band h2{font-size:clamp(34px,4.6vw,52px);color:var(--gold);margin-bottom:16px}
@@ -247,11 +262,11 @@ dialog::backdrop{background:rgba(18,12,40,.75)}
 @keyframes lv{0%{transform:scale(.2)}20%{transform:scale(1.15)}30%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-40px)}}
 
 @media(max-width:900px){
- .hero .wrap,.enc-band .wrap,.dl,.game .wrap{grid-template-columns:minmax(0,1fr)}
+ .hero .wrap,.enc-band .wrap,.tool .wrap,.dl,.game .wrap{grid-template-columns:minmax(0,1fr)}
  .strip .wrap,.care .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
  .links{display:none}
 }
-@media(max-width:480px){.grid{gap:20px}.care .wrap{grid-template-columns:minmax(0,1fr)}.lv{display:none}nav .brand span{display:none}}
+@media(max-width:480px){.tool ul{grid-template-columns:minmax(0,1fr)}.navapp{font-size:13px;padding:7px 10px}.grid{gap:20px}.care .wrap{grid-template-columns:minmax(0,1fr)}.lv{display:none}nav .brand span{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.w>span{transform:none}.bead{display:none}}
 </style>
 </head>
@@ -269,6 +284,7 @@ dialog::backdrop{background:rgba(18,12,40,.75)}
 <nav><div class="wrap">
  <a class="brand" href="#inicio"><i class="beadi"></i><span>Toca Pixel</span></a>
  <div class="links" id="links"></div>
+ <a class="navapp" href="https://nstelluto.github.io/atelie-beads/" target="_blank" rel="noopener">Molde grátis <span aria-hidden="true">↗</span></a>
  <div class="hud" title="Descubra peças para ganhar XP">
   <span class="lv" id="lv">Nível 1</span>
   <div class="xp" role="progressbar" aria-label="Experiência" id="xpbar"><i id="xpfill"></i></div>
@@ -340,6 +356,28 @@ dialog::backdrop{background:rgba(18,12,40,.75)}
  </div>
 </section>
 
+<section class="tool band" id="ferramenta">
+ <div class="wrap">
+  <div>
+   <span class="tag">NOVO · GRÁTIS</span>
+   <h2>Ateliê de Beads: crie o seu molde</h2>
+   <p>A Toca Pixel criou uma ferramenta gratuita para quem ama hama beads. Envie uma imagem ou uma foto e receba o molde pronto, com a quantidade de beads de cada cor, o tamanho real da peça e o preço sugerido. Sem cadastro e sem pagar nada.</p>
+   <ul>
+    <li><b>Foto em molde</b>Transforma foto ou desenho em pixel art, com olhos e detalhes.</li>
+    <li><b>Cores MARD 221</b>Códigos das cores e lista de compras por cor.</li>
+    <li><b>Modo montagem</b>Uma cor por vez, placa por placa, e PDF em tamanho real.</li>
+    <li><b>Níveis e missões</b>Ganhe XP a cada passo, igual aqui na loja.</li>
+   </ul>
+   <div class="btns">
+    <a class="btn" href="https://nstelluto.github.io/atelie-beads/" target="_blank" rel="noopener">Abrir o Ateliê de Beads ↗</a>
+    <a class="btn alt" href="#encomendas">Prefiro encomendar a peça pronta</a>
+   </div>
+   <p class="free" style="margin-top:14px">Seus dados ficam só no seu navegador.</p>
+  </div>
+  <div class="appmold" id="appmold" role="img" aria-label="Molde de coração feito no Ateliê de Beads"></div>
+ </div>
+</section>
+
 <section class="enc-band band" id="encomendas">
  <div class="wrap">
   <div>
@@ -381,6 +419,7 @@ dialog::backdrop{background:rgba(18,12,40,.75)}
    <div class="soc">
     <a class="btn alt" href="https://www.instagram.com/tocapixel/" target="_blank" rel="noopener">Instagram @tocapixel</a>
     <a class="btn alt" href="https://www.tiktok.com/@tocapixell" target="_blank" rel="noopener">TikTok @tocapixell</a>
+    <a class="btn alt" href="https://nstelluto.github.io/atelie-beads/" target="_blank" rel="noopener">Ateliê de Beads</a>
    </div>
   </div>
   <small>Marque @tocapixel e mostre seu pixel! Personagens são fan art feita à mão; preços podem mudar conforme o tamanho e a encomenda.</small>
@@ -469,15 +508,20 @@ $('h1').innerHTML=$('h1').textContent.split(' ').map((w,i)=>`<span class="w"><sp
  $('beads').innerHTML=h}
 
 /* marquee */
-{const w=['Feito à mão','Pixel por pixel','Totens','Quadros','Chaveiros','Ímãs','Sob encomenda','Hama beads'];const s=w.map(x=>`<span>${esc(x)}</span>`).join('');$('marq').innerHTML=s+s}
+{const w=['Feito à mão','Pixel por pixel','Totens','Quadros','Chaveiros','Ímãs','Sob encomenda','Molde grátis','Hama beads'];const s=w.map(x=>`<span>${esc(x)}</span>`).join('');$('marq').innerHTML=s+s}
 
 /* counters */
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const n=+e.target.dataset.n;let k=0;
  const st=()=>{k++;e.target.textContent=Math.round(n*Math.min(k/24,1));if(k<24)requestAnimationFrame(st)};RM?e.target.textContent=n:st()}),{threshold:.5});
  document.querySelectorAll('.cnt').forEach(el=>io.observe(el))}
 
+/* mini molde da seção Ateliê de Beads */
+{const mp=['..RR...RR..','.RRRR.RRRR.','RRRWRRRRRRR','RRWRRRRRRRR','RRRRRRRRRRR','.RRRRRRRRR.','..RRRRRRR..','...RRRRR...','....RRR....','.....R.....'];
+ const cl={R:'#ef476f',W:'#ffffff'};
+ $('appmold').innerHTML=mp.join('').split('').map(c=>c==='.'?'<i></i>':`<i style="--c:${cl[c]}"></i>`).join('')}
+
 /* nav links + scroll progress */
-$('links').innerHTML='<a href="#vitrine">Vitrine</a><a href="#atelie">Ateliê</a><a href="#encomendas">Encomendas</a><a href="#cuidados">Cuidados</a>';
+$('links').innerHTML='<a href="#vitrine">Vitrine</a><a href="#atelie">Ateliê</a><a href="#ferramenta">Ferramenta</a><a href="#encomendas">Encomendas</a><a href="#cuidados">Cuidados</a>';
 addEventListener('scroll',()=>{const h=document.documentElement;$('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 
 /* vitrine */
