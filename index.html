@@ -208,6 +208,27 @@ nav .brand img{height:54px;width:auto;display:block}
 .card .pr b{font:700 18px var(--pxf);color:var(--gold);white-space:nowrap}
 .card .pr.enc b{font:600 13px var(--bf);color:var(--a)}
 
+/* sobre */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.about .eyebrow{color:var(--gold)}
+.about h2,.deps h2{font-size:clamp(22px,3vw,34px);color:#fff;margin-bottom:16px}
+.about p{color:var(--soft);max-width:58ch}
+.vals{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.vals li{font:500 13px var(--bf);padding:6px 12px;border-radius:999px;color:var(--a);border:1px solid color-mix(in srgb,var(--a) 45%,transparent)}
+.stats{display:grid;gap:14px}
+.stats div{display:flex;flex-direction:column;gap:4px;padding:20px 22px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--a);border-radius:var(--r)}
+.stats b{font:700 clamp(26px,3vw,34px) var(--pxf);color:var(--a)}
+.stats span{color:var(--soft);font-size:14px}
+/* depoimentos */
+.deps{background:var(--bg2)}
+.deps .eyebrow{color:var(--pink)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:10px}
+.dep{margin:0;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;gap:14px}
+.dep .st{color:var(--gold);letter-spacing:3px}
+.dep blockquote{margin:0;color:var(--ink);font-size:15px}
+.dep figcaption{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:14px;margin-top:auto}
+.dep figcaption i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--pxf);font-style:normal;color:#1a1033;background:var(--a,var(--cyan))}
+
 /* ateliê (mini jogo) */
 .game .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .game .eyebrow{color:var(--gold)}
@@ -322,7 +343,7 @@ dialog::backdrop{background:rgba(3,5,12,.82);backdrop-filter:blur(4px)}
 @keyframes drop{from{transform:translateY(-10px);opacity:0}}
 
 @media(max-width:900px){
- .hero .wrap,.enc-band .wrap,.tool .wrap,.dl,.game .wrap{grid-template-columns:minmax(0,1fr)}
+ .hero .wrap,.enc-band .wrap,.tool .wrap,.dl,.game .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}
  .care .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
  .links,.hud{display:none}
  nav .wrap{grid-template-columns:minmax(0,1fr) auto}
@@ -402,6 +423,35 @@ dialog::backdrop{background:rgba(3,5,12,.82);backdrop-filter:blur(4px)}
   </div>
   <div class="filters" id="filters" role="group" aria-label="Filtrar por categoria"></div>
   <div id="cats"></div>
+ </div>
+</section>
+
+<section class="about band" id="sobre">
+ <div class="wrap">
+  <div>
+   <p class="eyebrow">Sobre a Toca</p>
+   <h2>A caverna criativa do pixel</h2>
+   <p>A Toca Pixel transforma personagens de games, animes e desenhos em peças de hama beads feitas à mão. Cada miçanga é colocada uma a uma no tabuleiro e depois fundida com calor, até virar um chaveiro, um ímã, um totem ou um quadro.</p>
+   <p>O nome vem da moldura de tijolinhos roxos do logo: a "toca" é o cantinho aconchegante onde a mágica acontece. Tudo é produzido em pequena quantidade, e as encomendas são montadas a partir da imagem que você escolher.</p>
+   <ul class="vals">
+    <li style="--a:var(--pink)">Feito à mão</li>
+    <li style="--a:var(--cyan)">Peças exclusivas</li>
+    <li style="--a:var(--lime)">Sob encomenda</li>
+   </ul>
+  </div>
+  <div class="stats">
+   <div style="--a:var(--gold)"><b id="stPecas">23</b><span>peças na vitrine</span></div>
+   <div style="--a:var(--pink)"><b id="stCats">6</b><span>categorias, de chaveiros a quadros</span></div>
+   <div style="--a:var(--cyan)"><b>100%</b><span>montado à mão, miçanga por miçanga</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="deps band" id="depoimentos" hidden>
+ <div class="wrap">
+  <p class="eyebrow">Depoimentos</p>
+  <h2>Quem já tem um pixel da Toca</h2>
+  <div class="dgrid" id="dgrid"></div>
  </div>
 </section>
 
@@ -603,7 +653,7 @@ $('h1').innerHTML=$('h1').textContent.split(' ').map((w,i)=>`<span class="w"><sp
  $('appmold').innerHTML=mp.join('').split('').map(c=>c==='.'?'<i></i>':`<i style="--c:${cl[c]}"></i>`).join('')}
 
 /* nav links + scroll progress */
-{const L='<a href="#vitrine">Vitrine</a><a href="#atelie">Ateliê</a><a href="#ferramenta">Ferramenta</a><a href="#encomendas">Encomendas</a><a href="#cuidados">Cuidados</a>';
+{const L='<a href="#vitrine">Vitrine</a><a href="#sobre">Sobre</a><a href="#atelie">Ateliê</a><a href="#ferramenta">Ferramenta</a><a href="#encomendas">Encomendas</a><a href="#cuidados">Cuidados</a>';
  $('links').innerHTML=L;$('mlinks').innerHTML=L;
  const bg=$('burger'),mn=$('mnav');
  const setM=o=>{mn.hidden=!o;bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')};
@@ -712,6 +762,13 @@ $('gclear').addEventListener('click',()=>{grid.fill(-1);won=false;$('gmsg').text
 $('gnext').addEventListener('click',()=>{pz=(pz+1)%PUZ.length;grid.fill(-1);won=false;$('gmsg').textContent='';drawGoal();paint()});
 drawGoal();paint();
 }
+
+/* depoimentos: só aparecem quando houver comentários reais de clientes */
+const DEP=[ /* {t:'texto do cliente',n:'Nome',d:'@perfil ou peça'} */ ];
+if(DEP.length){const ac=['var(--cyan)','var(--pink)','var(--gold)','var(--lime)'];
+ $('dgrid').innerHTML=DEP.map((d,i)=>`<figure class="dep"><span class="st" aria-label="5 estrelas">★★★★★</span><blockquote>“${esc(d.t)}”</blockquote><figcaption><i style="--a:${ac[i%4]}">${esc(d.n[0])}</i><span><b>${esc(d.n)}</b>${d.d?' · '+esc(d.d):''}</span></figcaption></figure>`).join('');
+ $('depoimentos').hidden=false}
+$('stPecas').textContent=cats.reduce((a,c)=>a+c.items.length,0);$('stCats').textContent=cats.length;
 </script>
 </body>
 </html>
