@@ -731,6 +731,7 @@ drawGoal();paint();
 const DEP=[ /* {t:'texto do cliente',n:'Nome',d:'@perfil ou peça'} */
  {t:'O chaveiro de bead art é perfeito! Muito bem acabado e idêntico ao sprite original do jogo. Atendimento nota 10.',n:'Felipe S.',d:'Cliente'},
  {t:'Encomendei um retrato de pixel do meu gato e ficou simplesmente maravilhoso. Uma das melhores aquisições da minha mesa de trabalho.',n:'Mariana K.',d:'Cliente'},
+ {t:'Comprei um quadro personalizado do meu carro e ficou perfeito, eu amei cada detalhe, valeu muito a pena e recomendo como presente.',n:'Vitor M.',d:'Cliente'},
 ];
 if(DEP.length){const ac=['var(--cyan)','var(--pink)','var(--gold)','var(--lime)'];
  $('dgrid').innerHTML=DEP.map((d,i)=>`<figure class="dep"><span class="st" aria-label="5 estrelas">★★★★★</span><blockquote>“${esc(d.t)}”</blockquote><figcaption><i style="--a:${ac[i%4]}">${esc(d.n[0])}</i><span><b>${esc(d.n)}</b>${d.d?' · '+esc(d.d):''}</span></figcaption></figure>`).join('');
