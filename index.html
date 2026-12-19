@@ -156,10 +156,11 @@ nav .brand img{height:54px;width:auto;display:block}
 .rc .cap span{flex:none;font:700 14px var(--bf);color:#1a1033;background:var(--gold);padding:4px 10px;border-radius:999px}
 
 /* letreiro */
-.marq{background:var(--bg2);color:var(--soft);overflow:hidden;white-space:nowrap;border-block:1px solid var(--line)}
-.marq .t{display:inline-flex;gap:28px;padding:14px 0;animation:marquee 34s linear infinite;font:700 clamp(13px,1.4vw,16px) var(--pxf)}
+.marq{background:transparent;color:var(--mute);overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marq+.band{border-top:0;padding-top:clamp(28px,4vw,56px)}
+.marq .t{display:inline-flex;gap:28px;padding:14px 0;animation:marquee 34s linear infinite;font:500 clamp(13px,1.4vw,15px) var(--bf);letter-spacing:.02em}
 .marq .t span{display:inline-flex;align-items:center;gap:28px}
-.marq .t span::after{content:"";width:6px;height:6px;background:var(--gold)}
+.marq .t span::after{content:"";width:5px;height:5px;background:var(--gold);opacity:.5}
 .marq:hover .t{animation-play-state:paused}
 
 /* missão */
