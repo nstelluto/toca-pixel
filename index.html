@@ -83,7 +83,8 @@ nav .brand img{height:54px;width:auto;display:block}
 .links a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .2s}
 .links a:hover::after,.links a:focus-visible::after{transform:none}
 .links a:focus-visible{outline:2px solid var(--cyan);border-radius:6px}
-.navapp{flex:none;font:700 14px var(--bf);box-shadow:0 0 22px rgba(255,209,102,.3);text-decoration:none;background:var(--gold);color:#1a1033;padding:9px 16px;border-radius:999px}
+.navapp{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:42px;font:600 14px var(--bf);text-decoration:none;background:var(--gold);color:#1a1033;padding:0 18px;border-radius:10px;transition:transform .12s,box-shadow .2s}
+.navapp:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,209,102,.28)}
 .navapp:hover,.navapp:focus-visible{background:#fff;outline:none}
 .hud{display:flex;align-items:center}
 .lv{font:700 11px var(--pxf);color:var(--cyan);white-space:nowrap;padding:6px 10px;border:1px solid rgba(76,201,240,.4);border-radius:8px}
@@ -374,7 +375,7 @@ dialog::backdrop{background:rgba(3,5,12,.82);backdrop-filter:blur(4px)}
  <a class="brand" href="#inicio" aria-label="Toca Pixel, voltar ao início"><img src="img/logo.png" alt="Toca Pixel" width="700" height="479"></a>
  <div class="links" id="links"></div>
  <div class="nright">
- <a class="navapp" href="#encomendas">Quero o meu <span aria-hidden="true">→</span></a>
+ <a class="navapp" href="https://www.instagram.com/tocapixel/" target="_blank" rel="noopener" aria-label="Eu quero: abrir o Instagram da Toca Pixel em nova guia">Eu quero <span aria-hidden="true">↗</span></a>
  <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menu"><i></i><i></i><i></i></button>
  </div>
 </div><div id="prog"></div>
