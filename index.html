@@ -105,7 +105,7 @@ nav .brand img{height:54px;width:auto;display:block}
 
 /* hero */
 .hero{overflow:hidden;border-top:0;background:radial-gradient(60% 70% at 80% 40%,rgba(123,44,191,.22),transparent 70%)}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:clamp(24px,5vw,72px);row-gap:40px;align-items:center}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:clamp(24px,5vw,72px);row-gap:40px;align-items:center}
 .hero .eyebrow{color:var(--pink)}
 .hero h1{font-weight:800;letter-spacing:-.02em;font-size:clamp(34px,4.8vw,60px);color:#fff;margin:0 0 20px;line-height:1.1}
 .hero h1 .w:nth-last-child(-n+2) span{color:var(--gold)}
@@ -141,15 +141,18 @@ nav .brand img{height:54px;width:auto;display:block}
 .sbtn.tt:hover{border-color:var(--cyan)}
 .sbtn:hover{transform:translateY(-2px)}
 
-/* carrossel de posts */
-.feed{position:relative;width:min(100%,400px);aspect-ratio:1;justify-self:center;margin-inline:auto}
-.feed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:var(--r);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s;opacity:0;transform:scale(.8);cursor:pointer}
-.feed img.p0{opacity:1;transform:none;z-index:3;border-color:rgba(123,44,191,.8);box-shadow:0 0 0 1px rgba(123,44,191,.6),0 24px 70px rgba(123,44,191,.35)}
-.feed img.p1{opacity:.55;transform:translateX(-22%) rotate(-6deg) scale(.86);z-index:2}
-.feed img.p2{opacity:.55;transform:translateX(22%) rotate(6deg) scale(.86);z-index:2}
-.fnext{all:unset;cursor:pointer;position:absolute;right:-18px;top:50%;z-index:4;width:46px;height:46px;display:grid;place-items:center;margin-top:-23px;border-radius:50%;background:var(--gold);color:#1a1033;font:700 20px var(--pxf)}
-.fnext:hover{background:#fff}
-.fnext:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+/* carrossel 3D de peças, no estilo do portfólio */
+.reel{position:relative;height:clamp(380px,40vw,500px);perspective:1100px;overflow:hidden;margin-right:calc(-1*max(5vw,16px));
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.reel-track{position:absolute;top:50%;left:0;display:flex;gap:22px;width:max-content;transform-style:preserve-3d;will-change:transform;margin-top:calc(clamp(250px,22vw,320px)*-.5)}
+.rc{all:unset;cursor:pointer;position:relative;flex:none;width:clamp(180px,16vw,230px);height:clamp(250px,22vw,320px);border-radius:18px;overflow:hidden;background:#0d1328;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.55);will-change:transform,opacity;transition:border-color .2s}
+.rc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.rc:hover{border-color:var(--gold)}
+.rc:hover img{transform:scale(1.05)}
+.rc:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.rc .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(transparent,rgba(6,10,23,.92));display:flex;align-items:end;justify-content:space-between;gap:10px}
+.rc .cap b{font:600 15px/1.25 var(--bf);color:#fff}
+.rc .cap span{flex:none;font:700 14px var(--bf);color:#1a1033;background:var(--gold);padding:4px 10px;border-radius:999px}
 
 /* letreiro */
 .marq{background:var(--bg2);color:var(--soft);overflow:hidden;white-space:nowrap;border-block:1px solid var(--line)}
@@ -348,10 +351,10 @@ dialog::backdrop{background:rgba(3,5,12,.82);backdrop-filter:blur(4px)}
  .links,.hud{display:none}
  nav .wrap{grid-template-columns:minmax(0,1fr) auto}
  .burger{display:flex}
- .feed{width:min(78%,340px)}
+ .reel{margin-left:calc(-1*max(5vw,16px))}
 }
 @media(min-width:901px){.mnav{display:none!important}}
-@media(max-width:480px){.tool ul,.care .wrap{grid-template-columns:minmax(0,1fr)}.navapp{font-size:12px;padding:8px 12px}.grid{gap:18px}nav .brand img{height:44px}.fnext{right:-8px}}
+@media(max-width:480px){.tool ul,.care .wrap{grid-template-columns:minmax(0,1fr)}.navapp{font-size:12px;padding:8px 12px}.grid{gap:18px}nav .brand img{height:44px}}
 @media(max-width:400px){.sbtn{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.w>span{transform:none}.bead{display:none}}
 </style>
@@ -398,14 +401,8 @@ dialog::backdrop{background:rgba(3,5,12,.82);backdrop-filter:blur(4px)}
     </div>
    </div>
   </div>
-  <div class="feed" id="feed" role="region" aria-label="Peças da Toca Pixel" aria-roledescription="carrossel">
-   <img src="img/goku.jpg" alt="Goku em hama beads, feito pela Toca Pixel" width="900" height="900">
-   <img src="img/tita.jpg" alt="Titã de Ataque em hama beads, feito pela Toca Pixel" width="900" height="900">
-   <img src="img/rick.jpg" alt="Rick Sanchez em hama beads, feito pela Toca Pixel" width="900" height="900">
-   <img src="img/naruto.jpg" alt="Naruto em hama beads, feito pela Toca Pixel" width="900" height="900" loading="lazy">
-   <img src="img/jack.jpg" alt="O Estranho Mundo de Jack em hama beads, feito pela Toca Pixel" width="900" height="900" loading="lazy">
-   <img src="img/pikachu.jpg" alt="Pikachu em hama beads, feito pela Toca Pixel" width="900" height="900" loading="lazy">
-   <button class="fnext" id="fnext" aria-label="Próxima peça">›</button>
+  <div class="reel" id="reel" role="region" aria-label="Peças em destaque">
+   <div class="reel-track" id="reelTrack"></div>
   </div>
  </div>
 </header>
@@ -600,15 +597,6 @@ $('h1').innerHTML=$('h1').textContent.split(' ').map((w,i)=>`<span class="w"><sp
  for(let i=0;i<18;i++)h+=`<i class="bead" style="--c:${cs[i%5]};--s:${10+(i*7)%18}px;left:${(i*37)%100}%;top:${100+(i*13)%30}%;--t:${14+(i*5)%12}s;--dl:-${(i*3.1)%20}s"></i>`;
  $('beads').innerHTML=h}
 
-/* feed de posts no hero */
-{const ims=[...document.querySelectorAll('#feed img')];let k=0,t;
- const show=()=>ims.forEach((im,i)=>{const d=(i-k+ims.length)%ims.length;im.className=d===0?'p0':d===1?'p2':d===ims.length-1?'p1':''});
- const next=()=>{k=(k+1)%ims.length;show()};
- const auto=()=>{clearInterval(t);if(!RM)t=setInterval(next,3800)};
- $('fnext').addEventListener('click',()=>{next();auto()});
- ims.forEach(im=>im.addEventListener('click',()=>{next();auto()}));
- $('feed').addEventListener('pointerenter',()=>clearInterval(t));$('feed').addEventListener('pointerleave',auto);
- show();auto();}
 /* marquee */
 {const w=['Feito à mão','Pixel por pixel','Totens','Quadros','Chaveiros','Ímãs','Sob encomenda','Hama beads'];const s=w.map(x=>`<span>${esc(x)}</span>`).join('');$('marq').innerHTML=s+s}
 
@@ -722,7 +710,6 @@ $('ghint').addEventListener('click',()=>{hint=!hint;$('ghint').textContent=hint?
 $('gclear').addEventListener('click',()=>{grid.fill(-1);won=false;$('gmsg').textContent='';paint()});
 $('gnext').addEventListener('click',()=>{pz=(pz+1)%PUZ.length;grid.fill(-1);won=false;$('gmsg').textContent='';drawGoal();paint()});
 drawGoal();paint();
-}
 
 /* depoimentos: só aparecem quando houver comentários reais de clientes */
 const DEP=[ /* {t:'texto do cliente',n:'Nome',d:'@perfil ou peça'} */ ];
@@ -730,6 +717,27 @@ if(DEP.length){const ac=['var(--cyan)','var(--pink)','var(--gold)','var(--lime)'
  $('dgrid').innerHTML=DEP.map((d,i)=>`<figure class="dep"><span class="st" aria-label="5 estrelas">★★★★★</span><blockquote>“${esc(d.t)}”</blockquote><figcaption><i style="--a:${ac[i%4]}">${esc(d.n[0])}</i><span><b>${esc(d.n)}</b>${d.d?' · '+esc(d.d):''}</span></figcaption></figure>`).join('');
  $('depoimentos').hidden=false}
 $('stPecas').textContent=cats.reduce((a,c)=>a+c.items.length,0);$('stCats').textContent=cats.length;
+
+/* carrossel 3D de peças no hero */
+{const pick=['goku','tita','rick','naruto','jack','pikachu','pulp','killjoy','tamagotchi','pewpew'];
+ const list=pick.map(k=>all.findIndex(it=>it.key===k)).filter(i=>i>=0);
+ const one=list.map(i=>{const it=all[i];return `<button class="rc" data-i="${i}" aria-label="Ver ${esc(it.n)}"><img src="img/${it.img[0]}.jpg" alt="${esc(it.n)} em hama beads" loading="lazy"><span class="cap"><b>${esc(it.n)}</b>${it.p?`<span>${brl(it.p)}</span>`:''}</span></button>`}).join('');
+ const el=$('reelTrack'),box=$('reel');el.innerHTML=one+one;
+ [...el.querySelectorAll('.rc')].slice(list.length).forEach(b=>{b.tabIndex=-1;b.setAttribute('aria-hidden','true')});
+ el.querySelectorAll('img').forEach((im,i)=>{if(i<4)im.loading='eager'});
+ el.addEventListener('click',e=>{const c=e.target.closest('.rc');if(c)open(+c.dataset.i)});
+ const cards=[...el.children];let x=0,last=performance.now(),vis=true,hold=false;
+ new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe(box);
+ box.addEventListener('pointerenter',()=>hold=true);box.addEventListener('pointerleave',()=>hold=false);
+ box.addEventListener('focusin',()=>hold=true);box.addEventListener('focusout',()=>hold=false);
+ (function frame(now){const dt=Math.min(now-last,50);last=now;
+  if(vis){const half=el.scrollWidth/2;if(!RM&&!hold){x-=dt*.045;if(-x>=half)x+=half}
+   el.style.transform=`translate3d(${x}px,0,0)`;
+   const b=box.getBoundingClientRect(),mid=b.left+b.width/2,w=b.width/2;
+   for(const c of cards){const r=c.getBoundingClientRect();const d=Math.max(-1.6,Math.min(1.6,(r.left+r.width/2-mid)/w));
+    c.style.transform=`rotateY(${d*-30}deg) translateZ(${60-Math.abs(d)*170}px)`;c.style.opacity=String(1-Math.min(Math.abs(d),1)*.55)}}
+  requestAnimationFrame(frame)})(last);}
+}
 </script>
 </body>
 </html>
