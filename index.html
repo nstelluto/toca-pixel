@@ -745,12 +745,17 @@ $('stPecas').textContent=cats.reduce((a,c)=>a+c.items.length,0);$('stCats').text
  el.addEventListener('click',e=>{const c=e.target.closest('.rc');if(c)open(+c.dataset.i)});
  const cards=[...el.children];let x=0,last=performance.now(),vis=true,hold=false;
  new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe(box);
- box.addEventListener('pointerenter',()=>hold=true);box.addEventListener('pointerleave',()=>hold=false);
- box.addEventListener('focusin',()=>hold=true);box.addEventListener('focusout',()=>hold=false);
+ let tgt=null;
+ box.addEventListener('pointerover',e=>{const c=e.target.closest('.rc');if(c){tgt=c;hold=true}});
+ box.addEventListener('pointerleave',()=>{tgt=null;hold=false});
+ box.addEventListener('focusin',e=>{const c=e.target.closest('.rc');tgt=c;hold=true});box.addEventListener('focusout',()=>{tgt=null;hold=false});
  (function frame(now){const dt=Math.min(now-last,50);last=now;
-  if(vis){const half=el.scrollWidth/2;if(!RM&&!hold){x-=dt*.045;if(-x>=half)x+=half}
+  if(vis){const half=el.scrollWidth/2;const b=box.getBoundingClientRect(),mid=b.left+b.width/2,w=b.width/2;
+   if(tgt){const r=tgt.getBoundingClientRect(),dx=mid-(r.left+r.width/2);x+=RM?dx:dx*Math.min(1,dt*.008)}
+   else if(!RM&&!hold)x-=dt*.045;
+   const n=cards.length/2,sw=d=>{if(tgt){const k=cards.indexOf(tgt);tgt=cards[(k+d+2*n)%(2*n)]}};
+   if(-x>=half){x+=half;sw(-n)}if(x>0){x-=half;sw(n)}
    el.style.transform=`translate3d(${x}px,0,0)`;
-   const b=box.getBoundingClientRect(),mid=b.left+b.width/2,w=b.width/2;
    for(const c of cards){const r=c.getBoundingClientRect();const d=Math.max(-1.6,Math.min(1.6,(r.left+r.width/2-mid)/w));
     c.style.transform=`rotateY(${d*-30}deg) translateZ(${60-Math.abs(d)*170}px)`;c.style.opacity=String(1-Math.min(Math.abs(d),1)*.55)}}
   requestAnimationFrame(frame)})(last);}
