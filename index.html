@@ -746,13 +746,15 @@ $('stPecas').textContent=cats.reduce((a,c)=>a+c.items.length,0);$('stCats').text
  const cards=[...el.children];let x=0,last=performance.now(),vis=true,hold=false;
  new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe(box);
  let tgt=null;
- const pickRc=e=>{const h=document.elementFromPoint(e.clientX,e.clientY),c=h&&h.closest('.rc');hold=true;if(c&&c!==tgt)tgt=c};
+ let cand=null,candT=0,lx=-99,ly=-99;
+ const pickRc=e=>{hold=true;if(Math.hypot(e.clientX-lx,e.clientY-ly)<8)return;lx=e.clientX;ly=e.clientY;const h=document.elementFromPoint(e.clientX,e.clientY),c=h&&h.closest('.rc');if(c!==cand){cand=c;candT=performance.now()}};
  box.addEventListener('pointermove',pickRc);box.addEventListener('pointerenter',pickRc);
- box.addEventListener('pointerleave',()=>{tgt=null;hold=false});
+ box.addEventListener('pointerleave',()=>{tgt=null;cand=null;lx=ly=-99;hold=false});
  box.addEventListener('focusin',e=>{const c=e.target.closest('.rc');tgt=c;hold=true});box.addEventListener('focusout',()=>{tgt=null;hold=false});
  (function frame(now){const dt=Math.min(now-last,50);last=now;
   if(vis){const half=el.scrollWidth/2;const b=box.getBoundingClientRect(),mid=b.left+b.width/2,w=b.width/2;
-   if(tgt){const r=tgt.getBoundingClientRect(),dx=mid-(r.left+r.width/2);x+=RM?dx:dx*Math.min(1,dt*.008)}
+   if(cand&&cand!==tgt&&now-candT>260)tgt=cand;
+   if(tgt){const r=tgt.getBoundingClientRect(),dx=mid-(r.left+r.width/2);x+=RM?dx:dx*Math.min(1,dt*.0035)}
    else if(!RM&&!hold)x-=dt*.045;
    const n=cards.length/2,sw=d=>{if(tgt){const k=cards.indexOf(tgt);tgt=cards[(k+d+2*n)%(2*n)]}};
    if(-x>=half){x+=half;sw(-n)}if(x>0){x-=half;sw(n)}
